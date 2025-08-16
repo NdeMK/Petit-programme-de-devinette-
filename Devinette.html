@@ -1,0 +1,156 @@
+<html>
+  <head>
+    <title>Jeu de devinette</title>
+    <style>
+    body{
+  padding: 10px;
+  background-color: pink;
+}
+  .D{
+  border: 2px solid green;
+  border-radius: 10px;
+  background-color: darkblue;
+  padding: 15px;
+  height: 40px;
+  color: pink;
+  font-size: 15;
+  align-content: center;
+  font-face: ink free;
+}
+.s2{
+  font-size: 25;
+  font-family: Times New Roman;
+  color: orange;
+  padding: 50px;
+}
+.d1{
+  position: relative;
+  top: 70px;
+}
+.d2{
+  position: relative;
+  top: 140px;
+  align-items: center;
+}
+.d22{
+  position: absolute;
+  left: 70px;
+}
+button{
+  border-radius: 20px 20px 20px 20px;
+  background-color: aqua;
+  border: 4px solid aquamarine;
+}
+#btn1{
+  position: absolute;
+  left: 30px;
+  top: 150px;
+}
+#btn2{
+  position: absolute;
+  left: 100px;
+  top: 150px;
+  display: none;
+}
+.d3{
+  position: relative;
+  top: 400px;
+  left: 80px;
+}
+.s3{
+  color: #ad05a5;
+}
+#essais{
+  color: ###0c28bf;
+}
+#p1{
+  font-size: 20;
+}
+}
+#heure{
+  color:yellow ;
+}
+.p4{
+  color: blue;
+  position: absolute;
+  top: 600px;
+}
+</style>
+  </head>
+  <body>
+    <div class="D">
+      <span>  VENEZ ET TENTEZ DONC VOTRE CHANCE!</span>
+    </div>
+   <div class="d1">
+      <marquee><span class="s2">Entrez un nombre compris entre  0  et  100</span></marquee>
+   </div>
+    <div class="d2">
+      <div class="d22">
+      <input type="number" id="number"> <br><br>
+      <p id="p1"></p>
+    <button onclick="lancer()" id="btn1">Deviner</button>
+    <button onclick="rejouer()" id="btn2">Rejouer</button>
+    </div>
+    </div>
+    <div class="d3"><span class="s3">Essais : </span> <span id="essais">0</span></div>
+    <p class="p4">Temps ecoulé : <span id="heure"></span></p>
+    <script>
+      const devine= Math.floor(Math.random()*101)
+        let essais = 0;
+        const maxessais = 3;
+      function lancer() {
+        let nombre = parseInt(document.getElementById("number").value);
+        let message = document.getElementById("p1");
+        const essaisrecup = document.getElementById("essais");
+        
+        if (isNaN(nombre)){
+          message.innerHTML="veillez entrer un nombre valide!";
+          message.style.color='red';
+          return;
+        }
+        essais++;
+        if (nombre===devine){
+        document.getElementById("p1").innerHTML="Bravo🎉 vous avez trouvé le nombre";
+        message.style.color="green";
+        document.getElementById("btn1").disabled=true;
+        document.getElementById("btn2").style.display="inline";
+        }
+        else if (nombre >devine){
+          document.getElementById("p1").innerHTML="le nombre est  grand, reesayez !";
+          message.style.color="yellow";
+        }
+        else{
+          message.innerHTML="le nombre est petit, reesayez !";
+          message.style.color="yellow";
+        }
+        essaisrecup.innerHTML=essais;
+        if (essais >= maxessais && nombre !== devine){
+          message.innerHTML=" vous avez perdu ! le nombre etait "+" "+devine;
+          message.style.color="red";
+          document.getElementById("btn1").disabled=true;
+        document.getElementById("btn2").style.display="inline";
+        }
+        }
+        function rejouer(){
+          const devine=Math.floor(Math.random()*101);
+          essais=0;
+          document.getElementById("essais").innerHTML=essais;
+          document.getElementById("p1").innerHTML="";
+          document.getElementById("p1").style.color="black";
+          document.getElementById("number").value="";
+          document.getElementById("btn1").disabled=false;
+          document.getElementById("btn2").style.display="none";
+        }
+        
+  let secondes = 0;
+  const chrono = document.getElementById("heure");
+
+  setInterval(() => {
+    secondes++;
+    chrono.textContent = secondes;
+  }, 1000);
+      
+    </script>
+  </body>
+  
+</html>
